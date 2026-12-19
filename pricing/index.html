@@ -654,9 +654,10 @@ nav:not(.solid) .nav-ham span{background:#0B1B33}
 .ret ul{list-style:none;padding:0;margin:0;display:grid;gap:11px}
 .ret li{display:flex;gap:11px;font-size:14.5px;line-height:1.55;color:var(--white2)}
 .ret li::before{content:"✓";color:var(--teal);font-weight:700}
-.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch;margin-top:44px}
-.plan{background:#fff;border:1px solid rgba(37,99,235,.18);border-radius:22px;padding:14px 22px 26px;display:flex;flex-direction:column;gap:14px;position:relative}
-.plan.pro{border:2px solid #00A88F;box-shadow:0 30px 60px -34px rgba(0,168,143,.7)}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start;margin-top:44px}
+.plan{background:#fff;border:1px solid rgba(37,99,235,.18);border-radius:22px;padding:14px 22px 22px;display:flex;flex-direction:column;position:relative}
+.plan .ptop{display:flex;flex-direction:column;gap:14px}
+.plan.pro{padding:13px 21px 25px;border:2px solid #00A88F;box-shadow:0 30px 60px -34px rgba(0,168,143,.7)}
 .plan .badge{position:absolute;top:-13px;right:22px;background:#00A88F;color:#fff;font-family:'DM Mono',monospace;font-size:10.5px;letter-spacing:.12em;padding:4px 12px;border-radius:999px}
 .plan h3{font-family:'Playfair Display',Georgia,serif;font-size:26px;margin:6px 0 0;color:#0B1B33}
 .plan .tag{color:#4A6483;font-size:14.5px;margin-top:-6px}
@@ -666,9 +667,25 @@ nav:not(.solid) .nav-ham span{background:#0B1B33}
 .plan ul{list-style:none;padding:0;margin:0;display:grid;gap:10px;font-size:14.5px;color:#12294A}
 .plan li{display:flex;gap:10px;line-height:1.5}
 .plan li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:#00A88F;margin-top:7px}
-.plan a.go{margin-top:auto;text-align:center;text-decoration:none;padding:13px;border-radius:8px;font-weight:700;font-size:14.5px;border:1px solid rgba(37,99,235,.4);color:#1E3A62;background:#fff;transition:all .2s}
-.plan.pro a.go{background:linear-gradient(110deg,#2563EB,#4a8bff);color:#fff;border:0}
+.plan a.go{margin-top:6px;text-align:center;text-decoration:none;padding:13px;border-radius:8px;font-weight:700;font-size:14.5px;border:1px solid rgba(37,99,235,.4);color:#1E3A62;background:#fff;transition:all .2s}
+.plan.pro a.go{background:linear-gradient(110deg,#2563EB,#4a8bff);color:#fff;border:1px solid transparent}
 .plan a.go:hover{transform:translateY(-2px)}
+.plan details.full{margin-top:14px;border-top:1px solid rgba(37,99,235,.14);padding-top:10px}
+.plan details.full summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:14px;color:#1E3A62;padding:6px 0}
+.plan details.full summary::-webkit-details-marker{display:none}
+.plan details.full summary::after{content:"";width:9px;height:9px;border-right:2px solid #2563EB;border-bottom:2px solid #2563EB;transform:rotate(45deg);margin:-4px 4px 0 0;transition:transform .2s}
+.plan details.full[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+.plan details.full summary:hover{color:#2563EB}
+.plan details.full summary:focus-visible{outline:2px solid #2563EB;outline-offset:3px;border-radius:4px}
+.plan details.full .fc{display:none}.plan details.full[open] .fc{display:inline}.plan details.full[open] .fo{display:none}
+.plan .fl{padding-top:6px}
+.plan .fx{font-weight:700;font-size:14px;color:#0B1B33;margin:6px 0 0}
+.plan .fg{font-family:'DM Mono',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#00A88F;margin:12px 0 8px}
+.plan .fl ul{gap:9px;font-size:14px}
+.plan .fl li b{display:block;font-weight:600;color:#0B1B33}
+.plan .fl li small{display:block;color:#4A6483;font-size:12.5px;line-height:1.4;margin-top:1px}
+.plan .fl li::before{width:6px;height:6px;margin-top:8px}
+
 .addons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:30px}
 .addons div{background:#fff;border:1px solid #D6E3F3;border-radius:14px;padding:16px 18px;color:#193157}
 .addons b{display:block;font-size:20px;font-weight:700}
@@ -882,40 +899,28 @@ details.cmp table{font-size:15px}details.cmp th{font-size:13.5px}details.cmp tr.
       <p class="section-p sr">The same platform for a single tour or a fleet across continents. Start where you are, and grow without switching systems.</p>
     </div>
     <div class="plans">
-      <article class="plan sr d1">
-        <canvas class="xc" data-k="base" aria-label="The day board: a file arrives, tours snap into place and are dispatched" title="Click to replay"></canvas>
+      <article class="plan sr d1"><div class="ptop"><canvas class="xc" data-k="base" aria-label="The day board: a file arrives, tours snap into place and are dispatched" title="Click to replay"></canvas>
         <h3>Base</h3><div class="tag">A single port, run properly.</div>
         <div class="price">$99 <small>/ month</small></div>
         <div class="ports">1 port included · add more any time</div>
-        <ul><li>Live cruise schedules</li><li>Allocation files read for you</li><li>Day Builder, dispatch and same-day reconciliation</li><li>Every vehicle, guide and role, with portals</li><li>Guide scheduling and dispatch reports</li><li>Eve, the AI assistant</li></ul>
-        <a class="snap" href="#cmp">A snapshot of each plan. <b>See the headline capabilities in Compare the plans, below ↓</b></a>
-        <a class="go" href="../index.html#cta">Book a demo</a>
-      </article>
-      <article class="plan pro sr d2">
-        <span class="badge">MOST OPERATORS</span>
+        <ul><li>Live cruise schedules</li><li>Allocation files read for you</li><li>Day Builder, dispatch and same-day reconciliation</li><li>Every vehicle, guide and role, with portals</li><li>Guide scheduling and dispatch reports</li><li>Eve, the AI assistant</li></ul><a class="go" href="../index.html#cta">Book a demo</a></div><details class="full"><summary><span class="fo">See every feature</span><span class="fc">Hide features</span></summary><div class="fl"><div class="fg">Allowance</div><ul><li><span><b>5,000 Eve AI credits</b><small>Included every month</small></span></li><li><span><b>5 GB storage</b><small>For your files and Eve's memory</small></span></li></ul><div class="fg">Operations</div><ul><li><span><b>Live cruise schedules</b><small>Ship and port calls kept current</small></span></li><li><span><b>Allocation intelligence</b><small>Allocation import, conflict detection, seat-level oversell alerts</small></span></li><li><span><b>Day operations</b><small>Tour Planner, Day Builder, dispatch and end-of-day reports</small></span></li><li><span><b>Guides, staff and vehicles</b><small>Scheduling, assignment and portals, with permissions you set</small></span></li><li><span><b>Eve, the AI assistant</b><small>Ask about your whole operation: schedules, guides, vehicles, capacity and more. Eve answers from your own data, drafts the work, and suggests the next step for you to approve</small></span></li></ul></div></details></article>
+      <article class="plan pro sr d2"><div class="ptop"><span class="badge">MOST OPERATORS</span>
         <canvas class="xc" data-k="pro" aria-label="The intelligence layer grows beside the day board: forecasts, margin and Eve monitoring" title="Click to replay"></canvas>
         <h3>Professional</h3><div class="tag">The intelligence layer and the commercial tools.</div>
         <div class="price">$499 <small>/ month</small></div>
         <div class="ports">5 ports included · add more any time</div>
-        <ul><li><b>Everything in Base, plus</b></li><li>Eve monitoring agents that run every day</li><li>Port news and weather alerts</li><li>Pricing, vendor costing and margin per call</li><li>Financial reporting, forecasts and revenue projection</li><li>Guide and guest ratings</li></ul>
-        <a class="snap" href="#cmp">A snapshot of each plan. <b>See the headline capabilities in Compare the plans, below ↓</b></a>
-        <a class="go" href="../index.html#cta">Book a demo</a>
-      </article>
-      <article class="plan sr d3">
-        <canvas class="xc" data-k="ent" aria-label="The team layer grows beside both: team chat with Eve, workflows and a document library" title="Click to replay"></canvas>
+        <ul><li><b>Everything in Base, plus</b></li><li>Eve monitoring agents that run every day</li><li>Port news and weather alerts</li><li>Pricing, vendor costing and margin per call</li><li>Financial reporting, forecasts and revenue projection</li><li>Guide and guest ratings</li></ul><a class="go" href="../index.html#cta">Book a demo</a></div><details class="full"><summary><span class="fo">See every feature</span><span class="fc">Hide features</span></summary><div class="fl"><div class="fx">Everything in Base, plus</div><div class="fg">Allowance</div><ul><li><span><b>50,000 Eve AI credits</b><small>Included every month</small></span></li><li><span><b>25 GB storage</b><small>For your files and Eve's memory</small></span></li></ul><div class="fg">Operations</div><ul><li><span><b>Fleet and quality</b><small>Vehicle and asset scheduling, guide and guest ratings</small></span></li></ul><div class="fg">Intelligence</div><ul><li><span><b>Eve monitoring</b><small>Agents running daily, port news and weather alerts, sail-time warnings</small></span></li><li><span><b>Forecasting and drafting</b><small>Capacity forecast, revenue projection, Eve-drafted communications</small></span></li></ul><div class="fg">Commercial</div><ul><li><span><b>Commercial control</b><small>Multi-currency pricing, vendor costing, margin per call</small></span></li><li><span><b>Financial reporting and Schedule Builder</b></span></li></ul></div></details></article>
+      <article class="plan sr d3"><div class="ptop"><canvas class="xc" data-k="ent" aria-label="The team layer grows beside both: team chat with Eve, workflows and a document library" title="Click to replay"></canvas>
         <h3>Enterprise</h3><div class="tag">For multi-port operations.</div>
         <div class="price"><small>From</small> $999 <small>/ month</small></div>
         <div class="ports">15 ports included · add more any time</div>
-        <ul><li><b>Everything in Professional, plus</b></li><li>Team Chat, with Eve in the room</li><li>Custom workflows built around how you run</li><li>A Document Library your team, and Eve, can read</li></ul>
-        <a class="snap" href="#cmp">A snapshot of each plan. <b>See the headline capabilities in Compare the plans, below ↓</b></a>
-        <a class="go" href="../index.html#cta">Talk to us</a>
-      </article>
+        <ul><li><b>Everything in Professional, plus</b></li><li>Team Chat, with Eve in the room</li><li>Custom workflows built around how you run</li><li>A Document Library your team, and Eve, can read</li></ul><a class="go" href="../index.html#cta">Talk to us</a></div><details class="full"><summary><span class="fo">See every feature</span><span class="fc">Hide features</span></summary><div class="fl"><div class="fx">Everything in Professional, plus</div><div class="fg">Allowance</div><ul><li><span><b>100,000 Eve AI credits</b><small>Included every month</small></span></li><li><span><b>100 GB storage</b><small>For your files and Eve's memory</small></span></li></ul><div class="fg">Platform</div><ul><li><span><b>Team Chat, with Eve in the room</b></span></li><li><span><b>Custom workflows</b></span></li><li><span><b>Document Library</b><small>Files your team, and Eve, can read</small></span></li></ul></div></details></article>
     </div>
     <h3 class="addh sr">Add what you need, when you need it</h3>
     <div class="addons sr"><div><b>$75 / month</b><span>Each extra port</span></div><div><b>$25</b><span>Per 5,000 extra Eve AI credits</span></div><div><b>$10</b><span>Per extra 10 GB of storage</span></div></div>
     <p class="pnote sr">Prices in USD per month, excluding tax. Save with annual billing. A one-time onboarding fee covers setup and training.</p>
     <details class="cmp sr" id="cmp"><summary>Compare the plans</summary>
-      <div class="tbl"><table><thead><tr><th>Included</th><th>Base</th><th>Professional</th><th>Enterprise</th></tr></thead><tbody><tr class="sec"><td colspan="4">Operations</td></tr><tr><td><b>Live cruise schedules</b><small>Ship and port calls kept current</small></td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr><tr><td><b>Allocation intelligence</b><small>Allocation import, conflict detection, seat-level oversell alerts</small></td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr><tr><td><b>Day operations</b><small>Tour Planner, Day Builder, dispatch and end-of-day reports</small></td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr><tr><td><b>Guides, staff and vehicles</b><small>Scheduling, assignment and portals, with permissions you set</small></td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr><tr><td><b>Eve, the AI assistant</b><small>Ask your operation questions, with reports and export</small></td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr><tr><td><b>Fleet and quality</b><small>Vehicle and asset scheduling, guide and guest ratings</small></td><td class="n">–</td><td class="y">✓</td><td class="y">✓</td></tr><tr class="sec"><td colspan="4">Intelligence</td></tr><tr><td><b>Eve monitoring</b><small>Agents running daily, port news and weather alerts, sail-time warnings</small></td><td class="n">–</td><td class="y">✓</td><td class="y">✓</td></tr><tr><td><b>Forecasting and drafting</b><small>Capacity forecast, revenue projection, Eve-drafted communications</small></td><td class="n">–</td><td class="y">✓</td><td class="y">✓</td></tr><tr class="sec"><td colspan="4">Commercial</td></tr><tr><td><b>Commercial control</b><small>Multi-currency pricing, vendor costing, margin per call</small></td><td class="n">–</td><td class="y">✓</td><td class="y">✓</td></tr><tr><td><b>Financial reporting and Schedule Builder</b></td><td class="n">–</td><td class="y">✓</td><td class="y">✓</td></tr><tr class="sec"><td colspan="4">Platform</td></tr><tr><td><b>Team Chat, with Eve in the room</b></td><td class="n">–</td><td class="n">–</td><td class="y">✓</td></tr><tr><td><b>Custom workflows</b></td><td class="n">–</td><td class="n">–</td><td class="y">✓</td></tr><tr><td><b>Document Library</b></td><td class="n">–</td><td class="n">–</td><td class="y">✓</td></tr></tbody></table></div>
+      <div class="tbl"><table><thead><tr><th>Included</th><th>Base</th><th>Professional</th><th>Enterprise</th></tr></thead><tbody><tr class="sec"><td colspan="4">Operations</td></tr><tr><td><b>Live cruise schedules</b><small>Ship and port calls kept current</small></td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr><tr><td><b>Allocation intelligence</b><small>Allocation import, conflict detection, seat-level oversell alerts</small></td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr><tr><td><b>Day operations</b><small>Tour Planner, Day Builder, dispatch and end-of-day reports</small></td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr><tr><td><b>Guides, staff and vehicles</b><small>Scheduling, assignment and portals, with permissions you set</small></td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr><tr><td><b>Eve, the AI assistant</b><small>Ask about your whole operation: schedules, guides, vehicles, capacity and more. Eve answers from your own data, drafts the work, and suggests the next step for you to approve</small></td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr><tr><td><b>Fleet and quality</b><small>Vehicle and asset scheduling, guide and guest ratings</small></td><td class="n">–</td><td class="y">✓</td><td class="y">✓</td></tr><tr class="sec"><td colspan="4">Intelligence</td></tr><tr><td><b>Eve monitoring</b><small>Agents running daily, port news and weather alerts, sail-time warnings</small></td><td class="n">–</td><td class="y">✓</td><td class="y">✓</td></tr><tr><td><b>Forecasting and drafting</b><small>Capacity forecast, revenue projection, Eve-drafted communications</small></td><td class="n">–</td><td class="y">✓</td><td class="y">✓</td></tr><tr class="sec"><td colspan="4">Commercial</td></tr><tr><td><b>Commercial control</b><small>Multi-currency pricing, vendor costing, margin per call</small></td><td class="n">–</td><td class="y">✓</td><td class="y">✓</td></tr><tr><td><b>Financial reporting and Schedule Builder</b></td><td class="n">–</td><td class="y">✓</td><td class="y">✓</td></tr><tr class="sec"><td colspan="4">Platform</td></tr><tr><td><b>Team Chat, with Eve in the room</b></td><td class="n">–</td><td class="n">–</td><td class="y">✓</td></tr><tr><td><b>Custom workflows</b></td><td class="n">–</td><td class="n">–</td><td class="y">✓</td></tr><tr><td><b>Document Library</b></td><td class="n">–</td><td class="n">–</td><td class="y">✓</td></tr></tbody></table></div>
     </details>
   </div>
 </div>
@@ -1084,7 +1089,7 @@ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(en
 var last=performance.now();(function loop(now){var dt=Math.min(.05,(now-last)/1000);last=now;cv.forEach(function(c){if(!c._vis||!c._play)return;c._t+=dt;if(RM&&c._t>=HOLD[c._K]){c._t=HOLD[c._K];c._play=false}else if(c._t>CYC[c._K])c._t=0;draw(c)});requestAnimationFrame(loop)})(last);
 })();
 </script>
-<script>document.querySelectorAll('a.snap').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var d=document.getElementById('cmp');d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'})})});</script>
+
 <script src="../assets/contact.js" defer></script>
 </body>
 </html>
